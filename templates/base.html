@@ -1,0 +1,62 @@
+{%- set author = config.extra.author | default(value=config.title) -%}
+{%- set site_lang = config.extra.lang | default(value=config.default_language) -%}
+<!DOCTYPE html>
+<html lang="{{ site_lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="{{ author }}" />
+    {%- if page is defined and page.description %}
+    <meta name="description" content="{{ page.description }}" />
+    {%- elif section is defined and section.description %}
+    <meta name="description" content="{{ section.description }}" />
+    {%- elif config.description %}
+    <meta name="description" content="{{ config.description }}" />
+    {%- endif %}
+    <title>{% block head_title %}{{ config.title }} | {{ author }}{% endblock head_title %}</title>
+    {%- if config.extra.favicon %}
+    <link rel="shortcut icon" href="{{ get_url(path=config.extra.favicon, trailing_slash=false) }}" />
+    {%- endif %}
+    {%- if config.extra.google_fonts | default(value=true) %}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cuprum&family=Electrolize&family=Galdeano&display=swap" />
+    {%- endif %}
+    <link rel="stylesheet" href="{{ get_url(path='css/style.css', trailing_slash=false) }}" />
+    {%- if config.generate_feeds %}
+    {%- for filename in config.feed_filenames %}
+    <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path=filename, trailing_slash=false) }}" />
+    {%- endfor %}
+    {%- endif %}
+    {% block extra_head %}{% endblock extra_head %}
+  </head>
+  <body>
+    <div id="container">
+      <div id="main" role="main">
+        <header>
+          <h1>{% block header_title %}{{ config.title }}{% endblock header_title %}</h1>
+        </header>
+        <nav>
+          {%- if config.extra.nav %}
+          {%- for item in config.extra.nav %}
+          {%- if item.url is starting_with(pat="http://") or item.url is starting_with(pat="https://") %}
+          {%- set nav_href = item.url %}
+          {%- else %}
+          {%- set nav_href = get_url(path=item.url, trailing_slash=true) %}
+          {%- endif %}
+          <span><a title="{{ item.title }}" href="{{ nav_href }}">{{ item.title }}</a></span>
+          {%- endfor %}
+          {%- else %}
+          <span><a title="home" href="{{ get_url(path='/') }}">home</a></span>
+          <span><a title="categories" href="{{ get_url(path='/categories/') }}">categories</a></span>
+          <span><a title="tags" href="{{ get_url(path='/tags/') }}">tags</a></span>
+          {%- endif %}
+        </nav>
+        <article class="content">
+          {% block content %}{% endblock content %}
+        </article>
+      </div>
+    </div>
+    {% block extra_scripts %}{% endblock extra_scripts %}
+  </body>
+</html>

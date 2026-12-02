@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ section.title | default(value="Home") }} | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}{{ section.title | default(value="Home") }}{% endblock header_title %}
+
+{% block content %}
+<div class="home-archive">
+  <h1 class="sitename">{{ config.extra.author | default(value=config.title) }}</h1>
+  {%- if section.content %}
+  <section class="post">
+    {{ section.content | safe }}
+  </section>
+  {%- endif %}
+  {%- set posts_section_name = config.extra.posts_section | default(value="posts") -%}
+  {%- set posts_section_path = posts_section_name ~ "/_index.md" -%}
+  {%- if posts_section_path in section.subsections %}
+    {%- set posts_sec = get_section(path=posts_section_path) -%}
+    {%- set archive_pages = posts_sec.pages -%}
+  {%- else %}
+    {%- set archive_pages = section.pages -%}
+  {%- endif %}
+  {% include "partials/archive_listing.html" %}
+</div>
+{% endblock content %}

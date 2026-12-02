@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ page.title }} | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}{{ page.title }}{% endblock header_title %}
+
+{% block content %}
+<section class="post">
+  {{ page.content | safe }}
+</section>
+<section class="meta">
+  <span class="author">
+    <a href="{{ get_url(path='/') }}">{{ config.extra.author | default(value=config.title) }}</a>
+  </span>
+  {%- if page.date %}
+  <span class="time">
+    /
+    <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%Y-%m-%d') }}</time>
+  </span>
+  {%- endif %}
+  {%- if page.higher or page.lower %}
+  <br />
+  <span class="post-nav">
+    {%- if page.higher %}
+    prev:<a href="{{ page.higher.permalink }}">{{ page.higher.title }}</a>
+    {%- endif %}
+    {%- if page.lower %}
+    next:<a href="{{ page.lower.permalink }}">{{ page.lower.title }}</a>
+    {%- endif %}
+  </span>
+  {%- endif %}
+  {%- if config.extra.show_post_taxonomies | default(value=false) %}
+    {%- if page.taxonomies.categories is defined and page.taxonomies.categories | length > 0 %}
+  <br />
+  <span class="categories">
+    in categories
+    {%- for cat in page.taxonomies.categories %}
+    <a href="{{ get_url(path='/categories/') }}#{{ cat | urlencode }}" title="{{ cat }}">{{ cat }}</a>&nbsp;
+    {%- endfor %}
+  </span>
+    {%- endif %}
+    {%- if page.taxonomies.tags is defined and page.taxonomies.tags | length > 0 %}
+  <span class="tags">
+    tagged with
+    {%- for tag in page.taxonomies.tags %}
+    <a href="{{ get_url(path='/tags/') }}#{{ tag | urlencode }}" title="{{ tag }}">{{ tag }}</a>&nbsp;
+    {%- endfor %}
+  </span>
+    {%- endif %}
+  {%- endif %}
+</section>
+{%- set comments_enabled = page.extra.comments | default(value=true) -%}
+{%- if comments_enabled %}
+  {% include "partials/comments.html" %}
+{%- endif %}
+{% endblock content %}
+
+{% block extra_scripts %}
+{%- if config.extra.keyboard_nav | default(value=true) and (page.lower or page.higher) %}
+<script type="text/javascript">
+(function () {
+  var prevUrl = {% if page.higher %}{{ page.higher.permalink | json_encode() | safe }}{% else %}null{% endif %};
+  var nextUrl = {% if page.lower %}{{ page.lower.permalink | json_encode() | safe }}{% else %}null{% endif %};
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.nodeName && e.target.nodeName.toUpperCase() !== 'BODY') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var url = null;
+    if (e.key === 'ArrowLeft' || e.key === 'j' || e.key === 'J') {
+      url = prevUrl;
+    } else if (e.key === 'ArrowRight' || e.key === 'k' || e.key === 'K') {
+      url = nextUrl;
+    }
+    if (url) {
+      window.location.href = url;
+    }
+  });
+})();
+</script>
+{%- endif %}
+{% endblock extra_scripts %}

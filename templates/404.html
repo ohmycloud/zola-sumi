@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block head_title %}404 | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}404{% endblock header_title %}
+
+{% block content %}
+<section class="post">
+  <p>页面不存在，返回 <a href="{{ get_url(path='/') }}">首页</a>。</p>
+</section>
+{% endblock content %}

@@ -1,0 +1,38 @@
+# Demo configuration for previewing zola-sumi directly with `zola serve`
+base_url = "https://example.com"
+title = "Sumi"
+description = "A minimalist black, white, and red blog theme for Zola."
+default_language = "zh"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+    { name = "categories", feed = true },
+    { name = "tags", feed = true },
+]
+
+[markdown.highlighting]
+theme = "github-light"
+
+[extra]
+author = "焉知非鱼"
+lang = "zh-CN"
+favicon = ""
+google_fonts = true
+posts_section = "posts"
+show_post_taxonomies = false
+keyboard_nav = true
+disqus_shortname = ""
+tag_cloud_color_start = "#f8e0e6"
+tag_cloud_color_end = "#ff3333"
+
+nav = [
+    { title = "home", url = "/" },
+    { title = "categories", url = "/categories/" },
+    { title = "tags", url = "/tags/" },
+    { title = "about", url = "/about/" },
+    { title = "links", url = "/links/" },
+    { title = "guestbook", url = "/guestbook/" },
+]

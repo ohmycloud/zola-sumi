@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ section.title }} | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}{{ section.title }}{% endblock header_title %}
+
+{% block content %}
+{%- if section.content %}
+<section class="post">
+  {{ section.content | safe }}
+</section>
+{%- endif %}
+{%- set archive_pages = section.pages -%}
+{% include "partials/archive_listing.html" %}
+{% endblock content %}

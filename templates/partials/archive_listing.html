@@ -1,0 +1,16 @@
+<ul class="listing">
+{%- set_global current_year = "" -%}
+{%- for post in archive_pages %}
+  {%- if post.date %}
+    {%- set post_year = post.date | date(format="%Y") -%}
+    {%- if post_year != current_year %}
+      {%- set_global current_year = post_year -%}
+  <li class="listing-seperator">{{ post_year }}</li>
+    {%- endif %}
+  <li class="listing-item">
+    <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%Y-%m-%d') }}</time>
+    <a href="{{ post.permalink }}" title="{{ post.title }}">{{ post.title }}</a>
+  </li>
+  {%- endif %}
+{%- endfor %}
+</ul>

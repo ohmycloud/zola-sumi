@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ page.title }} | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}{{ page.title }}{% endblock header_title %}
+
+{% block content %}
+<section class="post">
+  {{ page.content | safe }}
+</section>
+{%- set is_standalone = page.extra.is_page | default(value=false) -%}
+{%- if page.date and not is_standalone %}
+<section class="meta">
+  <span class="author">
+    <a href="{{ get_url(path='/') }}">{{ config.extra.author | default(value=config.title) }}</a>
+  </span>
+  <span class="time">
+    /
+    <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%Y-%m-%d') }}</time>
+  </span>
+  {%- if page.higher or page.lower %}
+  <br />
+  <span class="post-nav">
+    {%- if page.higher %}
+    prev:<a href="{{ page.higher.permalink }}">{{ page.higher.title }}</a>
+    {%- endif %}
+    {%- if page.lower %}
+    next:<a href="{{ page.lower.permalink }}">{{ page.lower.title }}</a>
+    {%- endif %}
+  </span>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- if page.extra.comments | default(value=false) %}
+  {% include "partials/comments.html" %}
+{%- endif %}
+{% endblock content %}

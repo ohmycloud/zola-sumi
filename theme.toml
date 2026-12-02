@@ -1,0 +1,48 @@
+name = "zola-sumi"
+description = "A minimalist blog theme for Zola."
+license = "MIT"
+homepage = "https://github.com/ohmycloud/zola-sumi"
+min_version = "0.23.0"
+
+[author]
+name = "ohmycloud"
+homepage = "https://ohmycloud.github.io"
+
+[extra]
+# Site author displayed in page title, meta tag, and post footer
+author = "Sumi"
+
+# Language attribute for <html lang="...">
+lang = "zh-CN"
+
+# Optional favicon path under static/ (e.g. "favicon.ico")
+favicon = ""
+
+# Load Galdeano / Electrolize / Cuprum fonts from Google Fonts
+google_fonts = true
+
+# Section path containing blog posts (default: "posts")
+posts_section = "posts"
+
+# Show categories and tags in post metadata footer
+show_post_taxonomies = false
+
+# Enable left/right arrow & J/K keyboard shortcuts between posts
+keyboard_nav = true
+
+# Optional Disqus shortname for comments
+disqus_shortname = ""
+
+# Tag cloud gradient colors (low count -> high count)
+tag_cloud_color_start = "#f8e0e6"
+tag_cloud_color_end = "#ff3333"
+
+# Left sidebar navigation items
+nav = [
+    { title = "home", url = "/" },
+    { title = "categories", url = "/categories/" },
+    { title = "tags", url = "/tags/" },
+    { title = "about", url = "/about/" },
+    { title = "links", url = "/links/" },
+    { title = "guestbook", url = "/guestbook/" },
+]

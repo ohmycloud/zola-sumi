@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ taxonomy.name }} | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}{% if taxonomy.name == "categories" %}Categories{% else %}{{ taxonomy.name }}{% endif %}{% endblock header_title %}
+
+{% block content %}
+<section class="post">
+  <div id="tag_cloud" data-color-start="{{ config.extra.tag_cloud_color_start | default(value='#f8e0e6') }}" data-color-end="{{ config.extra.tag_cloud_color_end | default(value='#ff3333') }}">
+  {%- for term in terms %}
+    <a href="#{{ term.name }}" data-tag="{{ term.name }}" title="{{ term.name }}" rel="{{ term.pages | length }}">{{ term.name }}{% if taxonomy.name == "categories" %} ({{ term.pages | length }}){% endif %}</a>
+  {%- endfor %}
+  </div>
+
+  <div id="tag_listings">
+  {%- for term in terms %}
+    <ul class="listing tag-group" data-tag="{{ term.name }}">
+      <li class="listing-seperator">{{ term.name }}</li>
+    {%- for post in term.pages %}
+      <li class="listing-item">
+        {%- if post.date %}
+        <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%Y-%m-%d') }}</time>
+        {%- endif %}
+        <a href="{{ post.permalink }}" title="{{ post.title }}">{{ post.title }}</a>
+      </li>
+    {%- endfor %}
+    </ul>
+  {%- endfor %}
+  </div>
+</section>
+{% endblock content %}
+
+{% block extra_scripts %}
+<script src="{{ get_url(path='js/tag-filter.js', trailing_slash=false) }}" type="text/javascript" charset="utf-8"></script>
+{% endblock extra_scripts %}

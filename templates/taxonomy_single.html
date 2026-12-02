@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ term.name }} | {{ config.extra.author | default(value=config.title) }}{% endblock head_title %}
+
+{% block header_title %}{{ term.name }}{% endblock header_title %}
+
+{% block content %}
+<section class="post">
+  <ul class="listing">
+    <li class="listing-seperator">{{ term.name }}</li>
+  {%- for post in term.pages %}
+    <li class="listing-item">
+      {%- if post.date %}
+      <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%Y-%m-%d') }}</time>
+      {%- endif %}
+      <a href="{{ post.permalink }}" title="{{ post.title }}">{{ post.title }}</a>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+{% endblock content %}
