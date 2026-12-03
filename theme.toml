@@ -34,8 +34,8 @@ keyboard_nav = true
 disqus_shortname = ""
 
 # Tag cloud gradient colors (low count -> high count)
-tag_cloud_color_start = "#f8e0e6"
-tag_cloud_color_end = "#ff3333"
+tag_cloud_color_start = "#8B9C90"
+tag_cloud_color_end = "#20B2AA"
 
 # Left sidebar navigation items
 nav = [
