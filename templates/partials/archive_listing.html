@@ -9,7 +9,7 @@
     {%- endif %}
   <li class="listing-item">
     <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%Y-%m-%d') }}</time>
-    <a href="{{ post.permalink }}" title="{{ post.title }}">{{ post.title }}</a>
+    <a href="{{ post.permalink }}">{{ post.title }}</a>
   </li>
   {%- endif %}
 {%- endfor %}

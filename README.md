@@ -1,6 +1,6 @@
 # zola-sumi
 
-A minimalist blog theme for [Zola](https://www.getzola.org/).
+A blog theme with clean typography, generous whitespace, and timeless simplicity for [Zola](https://www.getzola.org/).
 
 ## Features
 

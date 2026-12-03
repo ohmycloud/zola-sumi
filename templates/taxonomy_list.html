@@ -8,7 +8,7 @@
 <section class="post">
   <div id="tag_cloud" data-color-start="{{ config.extra.tag_cloud_color_start | default(value='#f8e0e6') }}" data-color-end="{{ config.extra.tag_cloud_color_end | default(value='#ff3333') }}">
   {%- for term in terms %}
-    <a href="#{{ term.name }}" data-tag="{{ term.name }}" title="{{ term.name }}" rel="{{ term.pages | length }}">{{ term.name }}{% if taxonomy.name == "categories" %} ({{ term.pages | length }}){% endif %}</a>
+    <a href="#{{ term.name }}" data-tag="{{ term.name }}" rel="{{ term.pages | length }}">{{ term.name }}{% if taxonomy.name == "categories" %} ({{ term.pages | length }}){% endif %}</a>
   {%- endfor %}
   </div>
 
@@ -28,7 +28,7 @@
         {%- if post.date %}
         <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%Y-%m-%d') }}</time>
         {%- endif %}
-        <a href="{{ post.permalink }}" title="{{ post.title }}">{{ post.title }}</a>
+        <a href="{{ post.permalink }}">{{ post.title }}</a>
       </li>
     {%- endfor %}
     </ul>

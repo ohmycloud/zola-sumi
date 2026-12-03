@@ -44,12 +44,12 @@
           {%- else %}
           {%- set nav_href = get_url(path=item.url, trailing_slash=true) %}
           {%- endif %}
-          <span><a title="{{ item.title }}" href="{{ nav_href }}">{{ item.title }}</a></span>
+          <span><a href="{{ nav_href }}">{{ item.title }}</a></span>
           {%- endfor %}
           {%- else %}
-          <span><a title="home" href="{{ get_url(path='/') }}">home</a></span>
-          <span><a title="categories" href="{{ get_url(path='/categories/') }}">categories</a></span>
-          <span><a title="tags" href="{{ get_url(path='/tags/') }}">tags</a></span>
+          <span><a href="{{ get_url(path='/') }}">home</a></span>
+          <span><a href="{{ get_url(path='/categories/') }}">categories</a></span>
+          <span><a href="{{ get_url(path='/tags/') }}">tags</a></span>
           {%- endif %}
         </nav>
         <article class="content">

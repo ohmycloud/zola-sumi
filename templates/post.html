@@ -35,7 +35,7 @@
   <span class="categories">
     in categories
     {%- for cat in page.taxonomies.categories %}
-    <a href="{{ get_url(path='/categories/') }}#{{ cat | urlencode }}" title="{{ cat }}">{{ cat }}</a>&nbsp;
+    <a href="{{ get_url(path='/categories/') }}#{{ cat | urlencode }}">{{ cat }}</a>&nbsp;
     {%- endfor %}
   </span>
     {%- endif %}
@@ -43,7 +43,7 @@
   <span class="tags">
     tagged with
     {%- for tag in page.taxonomies.tags %}
-    <a href="{{ get_url(path='/tags/') }}#{{ tag | urlencode }}" title="{{ tag }}">{{ tag }}</a>&nbsp;
+    <a href="{{ get_url(path='/tags/') }}#{{ tag | urlencode }}">{{ tag }}</a>&nbsp;
     {%- endfor %}
   </span>
     {%- endif %}
