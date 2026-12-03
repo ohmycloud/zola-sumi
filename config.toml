@@ -25,7 +25,7 @@ posts_section = "posts"
 show_post_taxonomies = false
 keyboard_nav = true
 disqus_shortname = ""
-tag_cloud_color_start = "#8B9C90"
+tag_cloud_color_start = "#d8efed"
 tag_cloud_color_end = "#20B2AA"
 
 nav = [
