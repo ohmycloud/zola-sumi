@@ -150,7 +150,7 @@ blockquote p {
 }
 
 #tag_cloud a.active {
-  color: #333333 !important;
+  color: #20B2AA !important;
   font-weight: bold;
   text-decoration: underline;
 }

@@ -68,26 +68,47 @@
             }
         }
 
-        function applyFilter(tag) {
-            if (tag) {
-                var matched = tagGroups.filter(function (group) {
-                    return group.getAttribute('data-tag') === tag;
-                });
-                if (matched.length > 0) {
-                    tagGroups.forEach(function (group) {
-                        group.style.display = group.getAttribute('data-tag') === tag ? '' : 'none';
-                    });
-                    tagLinks.forEach(function (link) {
-                        if (link.getAttribute('data-tag') === tag) {
-                            link.classList.add('active');
-                            link.classList.remove('inactive');
-                        } else {
-                            link.classList.remove('active');
-                            link.classList.add('inactive');
-                        }
-                    });
-                    return;
+        function getDefaultTag() {
+            if (tagLinks.length > 0) {
+                var bestLink = tagLinks[0];
+                var bestCount = parseFloat(bestLink.getAttribute('rel')) || 0;
+                for (var i = 1; i < tagLinks.length; i++) {
+                    var count = parseFloat(tagLinks[i].getAttribute('rel')) || 0;
+                    if (count > bestCount) {
+                        bestCount = count;
+                        bestLink = tagLinks[i];
+                    }
                 }
+                return bestLink.getAttribute('data-tag') || '';
+            }
+            if (tagGroups.length > 0) {
+                return tagGroups[0].getAttribute('data-tag') || '';
+            }
+            return '';
+        }
+
+        function applyFilter(tag) {
+            var targetTag = tag;
+            var hasMatch = targetTag && tagGroups.some(function (group) {
+                return group.getAttribute('data-tag') === targetTag;
+            });
+            if (!hasMatch) {
+                targetTag = getDefaultTag();
+            }
+            if (targetTag) {
+                tagGroups.forEach(function (group) {
+                    group.style.display = group.getAttribute('data-tag') === targetTag ? '' : 'none';
+                });
+                tagLinks.forEach(function (link) {
+                    if (link.getAttribute('data-tag') === targetTag) {
+                        link.classList.add('active');
+                        link.classList.remove('inactive');
+                    } else {
+                        link.classList.remove('active');
+                        link.classList.add('inactive');
+                    }
+                });
+                return;
             }
             tagGroups.forEach(function (group) {
                 group.style.display = '';
@@ -129,7 +150,9 @@
         applyFilter(getHashTag());
     }
 
-    if (document.readyState === 'loading') {
+    if (document.getElementById('tag_cloud') && document.getElementById('tag_listings')) {
+        init();
+    } else if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {
         init();
