@@ -1,5 +1,5 @@
 name = "zola-sumi"
-description = "A minimalist blog theme for Zola."
+description = "A blog theme with clean typography, generous whitespace, and timeless simplicity for Zola."
 license = "MIT"
 homepage = "https://github.com/ohmycloud/zola-sumi"
 min_version = "0.23.0"
