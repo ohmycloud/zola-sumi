@@ -15,8 +15,15 @@
   <div id="tag_listings">
   {%- for term in terms %}
     <ul class="listing tag-group" data-tag="{{ term.name }}">
-      <li class="listing-seperator">{{ term.name }}</li>
+    {%- set_global current_year = "" -%}
     {%- for post in term.pages %}
+      {%- if post.date %}
+        {%- set post_year = post.date | date(format="%Y") -%}
+        {%- if post_year != current_year %}
+          {%- set_global current_year = post_year -%}
+      <li class="listing-seperator">{{ post_year }}</li>
+        {%- endif %}
+      {%- endif %}
       <li class="listing-item">
         {%- if post.date %}
         <time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%Y-%m-%d') }}</time>
